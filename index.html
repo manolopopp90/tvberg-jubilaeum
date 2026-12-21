@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>50 Jahre TV Berg SG – Anmeldung Jubiläumsausflug</title>
+<meta name="description" content="Sportliches Auf und Ab am Bielersee – 19. & 20. Juni 2027. Jetzt anmelden!">
+<meta property="og:title" content="🎉 50 Jahre TV Berg SG – Jubiläumsausflug an den Bielersee">
+<meta property="og:description" content="19. & 20. Juni 2027 · Jetzt anmelden bis 10. Januar 2027">
+<meta name="theme-color" content="#0c3b5e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lake:#0c3b5e;--lake2:#14608f;--sky:#bfe3f5;--sun:#ffc23d;--sun2:#ff8f3d;--vine:#3f8f4f;--paper:#fffdf6;--ink:#11263a;--muted:#5d7385;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#8fd0ef 0%,#cdeaf7 38%,#fdf3dc 100%);background-attachment:fixed;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+
+/* ---------- Szenerie ---------- */
+.scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sun{position:absolute;top:6vh;right:10vw;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff6c9 0,var(--sun) 55%,rgba(255,194,61,0) 72%);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.cloud{position:absolute;background:#fff;border-radius:50px;opacity:.85;filter:blur(.3px)}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{top:12vh;left:-160px;width:140px;height:38px;animation:drift 55s linear infinite}
+.c1:before{width:60px;height:60px;top:-30px;left:22px}.c1:after{width:46px;height:46px;top:-20px;left:72px}
+.c2{top:24vh;left:-220px;width:180px;height:44px;animation:drift 80s linear infinite 12s;opacity:.7}
+.c2:before{width:74px;height:74px;top:-38px;left:30px}.c2:after{width:56px;height:56px;top:-24px;left:96px}
+@keyframes drift{to{transform:translateX(calc(100vw + 400px))}}
+.hills{position:absolute;bottom:0;left:0;width:100%;height:46vh}
+.boat{position:absolute;bottom:13vh;left:-90px;width:84px;animation:sail 38s linear infinite}
+@keyframes sail{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 180px))}}
+.boat svg{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-1.5deg)}}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 60px}
+.hero{text-align:center;padding:14px 6px 8px}
+.badge{display:inline-grid;place-items:center;width:118px;height:118px;border-radius:50%;background:conic-gradient(from 0deg,var(--sun),var(--sun2),var(--sun));box-shadow:0 10px 30px rgba(255,143,61,.45),inset 0 0 0 6px rgba(255,255,255,.55);animation:spin-in 1.1s cubic-bezier(.2,1.4,.4,1) both}
+.badge b{font-family:Fraunces,serif;font-size:50px;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.badge small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;color:#fff;margin-top:-4px}
+@keyframes spin-in{from{transform:scale(.2) rotate(-200deg);opacity:0}}
+.hero .club{margin-top:14px;font-weight:700;letter-spacing:.22em;font-size:12px;color:var(--lake2);text-transform:uppercase}
+.hero h1{font-size:clamp(30px,7.4vw,46px);line-height:1.05;color:var(--lake);margin:6px 0 8px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sun2),#e8571c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.date{font-size:17px;font-weight:600;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.chip{background:rgba(255,255,255,.78);backdrop-filter:blur(6px);border-radius:99px;padding:7px 12px;font-size:13.5px;font-weight:600;box-shadow:0 2px 8px rgba(12,59,94,.08)}
+
+.card{background:rgba(255,253,246,.94);backdrop-filter:blur(10px);border-radius:var(--r);box-shadow:0 18px 50px rgba(12,59,94,.18),0 2px 6px rgba(12,59,94,.06);padding:22px 20px;margin-top:18px;position:relative;overflow:hidden}
+.deadline{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,#fff1cf,#ffe2c4);border-radius:16px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.deadline b{font-size:15px}
+.btn{appearance:none;border:0;cursor:pointer;font:700 17px Inter,sans-serif;border-radius:16px;padding:16px 22px;width:100%;transition:transform .12s,box-shadow .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{color:#fff;background:linear-gradient(135deg,var(--lake2),var(--lake));box-shadow:0 10px 24px rgba(20,96,143,.4)}
+.btn.sun{color:#3a2200;background:linear-gradient(135deg,var(--sun),var(--sun2));box-shadow:0 10px 24px rgba(255,143,61,.4)}
+.btn.ghost{background:transparent;color:var(--lake2);padding:12px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* ---------- Programm ---------- */
+details.prog summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--lake)}
+details.prog summary::-webkit-details-marker{display:none}
+details.prog summary .arr{transition:transform .25s}
+details.prog[open] summary .arr{transform:rotate(180deg)}
+.day{margin-top:16px}
+.day h3{font-size:18px;color:var(--lake2);margin-bottom:8px}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--sky),var(--lake2))}
+.tl div{position:relative;padding:5px 0;font-size:14.5px;line-height:1.35}
+.tl div:before{content:"";position:absolute;left:-19px;top:11px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--lake2)}
+.tl time{font-weight:700;color:var(--lake);display:inline-block;min-width:52px}
+.tl span.ic{margin-right:4px}
+
+/* ---------- Wizard ---------- */
+#wizard{display:none}
+.progress{height:58px;position:relative;margin:-4px 0 6px}
+.progress .water{position:absolute;left:0;right:0;bottom:8px;height:10px;border-radius:99px;background:repeating-linear-gradient(90deg,#d6eef9 0 12px,#c3e5f5 12px 24px)}
+.progress .fill{position:absolute;left:0;bottom:8px;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--lake2));transition:width .6s cubic-bezier(.3,1.2,.4,1)}
+.progress .ship{position:absolute;bottom:14px;width:40px;margin-left:-20px;transition:left .6s cubic-bezier(.3,1.2,.4,1);font-size:30px;line-height:1}
+.progress .flag{position:absolute;right:-4px;bottom:12px;font-size:24px}
+.stepcount{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.step{display:none;animation:in .45s cubic-bezier(.2,.9,.3,1.1) both}
+.step.active{display:block}
+.step.back{animation-name:inback}
+@keyframes in{from{opacity:0;transform:translateX(40px)}}
+@keyframes inback{from{opacity:0;transform:translateX(-40px)}}
+.step h2{font-size:26px;line-height:1.15;color:var(--lake);margin:6px 0 6px}
+.step p.sub{color:var(--muted);font-size:15px;margin-bottom:16px}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input[type=text],input[type=email],textarea{width:100%;font:500 16.5px Inter,sans-serif;padding:14px 15px;border:2px solid #dbe7ee;border-radius:14px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--lake2);box-shadow:0 0 0 4px rgba(20,96,143,.14)}
+textarea{min-height:84px;resize:vertical}
+.opts{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.opts.three{grid-template-columns:1fr 1fr 1fr}
+.opt{position:relative;cursor:pointer;border:2px solid #dbe7ee;background:#fff;border-radius:18px;padding:18px 10px 14px;text-align:center;transition:transform .15s,border-color .2s,box-shadow .2s,background .2s;user-select:none;-webkit-tap-highlight-color:transparent}
+.opt:hover{transform:translateY(-2px)}
+.opt .e{font-size:40px;display:block;line-height:1.1;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.opt b{display:block;margin-top:8px;font-size:16px}
+.opt small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.3}
+.opt.sel{border-color:var(--lake2);background:linear-gradient(180deg,#f1f9ff,#e3f2fc);box-shadow:0 8px 20px rgba(20,96,143,.2)}
+.opt.sel .e{transform:scale(1.18) rotate(-6deg)}
+.opt.sel:after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--lake2);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.opt.no.sel{border-color:#c9573a;background:linear-gradient(180deg,#fff5f1,#fde6de)}
+.opt.no.sel:after{background:#c9573a}
+.check{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #dbe7ee;border-radius:16px;padding:14px;cursor:pointer;margin-top:14px;transition:border-color .2s,background .2s;font-size:15px;line-height:1.4}
+.check input{appearance:none;flex:0 0 26px;height:26px;border-radius:8px;border:2px solid #aac3d2;display:grid;place-items:center;transition:.2s;margin-top:1px;cursor:pointer}
+.check input:checked{background:var(--vine);border-color:var(--vine)}
+.check input:checked:after{content:"✓";color:#fff;font-weight:800;font-size:15px}
+.check.on{border-color:var(--vine);background:#f2faf3}
+.reveal{display:none;animation:in .35s both}
+.reveal.show{display:block}
+.nav{display:flex;gap:10px;margin-top:22px;align-items:center}
+.nav .btn.ghost{width:auto;flex:0 0 auto}
+.err{color:#c9573a;font-size:13.5px;font-weight:600;margin-top:8px;min-height:18px}
+.sum{background:#f4f9fc;border-radius:16px;padding:6px 14px;margin:4px 0 4px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #d4e3ec;font-size:15px}
+.sum div:last-child{border:0}
+.sum span{color:var(--muted)}
+.sum b{text-align:right}
+.price{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--lake),var(--lake2));color:#fff;border-radius:18px;padding:16px;margin-top:14px}
+.price .big{font-family:Fraunces,serif;font-size:34px;line-height:1}
+.price small{opacity:.85;font-size:13px;line-height:1.35}
+
+/* ---------- Done ---------- */
+#done{display:none;text-align:center}
+#done .e{font-size:76px;animation:spin-in 1s cubic-bezier(.2,1.4,.4,1) both}
+#done h2{font-size:30px;color:var(--lake);margin:8px 0}
+#done p{color:var(--muted);font-size:16px;line-height:1.5}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:50;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes rot{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+footer a{color:var(--lake2)}
+@media (max-width:420px){.opts.three{grid-template-columns:1fr}.opts.three .opt{display:flex;align-items:center;gap:12px;text-align:left;padding:14px}.opts.three .opt b{margin:0}.opts.three .opt .e{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+  <svg class="hills" viewBox="0 0 1440 460" preserveAspectRatio="none">
+    <path d="M0 210 C180 120 330 170 470 130 S760 60 930 120 1230 90 1440 150 V460 H0Z" fill="#9cc7a4" opacity=".75"/>
+    <path d="M0 260 C220 200 380 250 560 215 S880 170 1060 215 1300 200 1440 230 V460 H0Z" fill="#6eaa78"/>
+    <g stroke="#4e8b59" stroke-width="3" opacity=".55">
+      <path d="M120 300 l60 -18 M150 315 l60 -18 M180 330 l60 -18 M1120 285 l70 -16 M1150 300 l70 -16 M1180 315 l70 -16"/>
+    </g>
+    <path d="M0 330 C300 312 520 340 760 326 S1200 318 1440 330 V460 H0Z" fill="#2f7fb2"/>
+    <path d="M0 360 C260 348 520 372 780 358 S1220 352 1440 362 V460 H0Z" fill="#14608f"/>
+    <g stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"><path d="M200 380 h40 M520 400 h60 M900 384 h44 M1240 404 h50 M700 430 h40"/></g>
+  </svg>
+  <div class="boat"><svg viewBox="0 0 84 46"><path d="M4 30 h76 l-10 12 H14z" fill="#fff"/><path d="M4 30 h76 l-2 3 H6z" fill="#c9573a"/><rect x="22" y="20" width="40" height="10" rx="2" fill="#fff"/><g fill="#14608f"><rect x="26" y="23" width="5" height="4" rx="1"/><rect x="34" y="23" width="5" height="4" rx="1"/><rect x="42" y="23" width="5" height="4" rx="1"/><rect x="50" y="23" width="5" height="4" rx="1"/></g><rect x="38" y="8" width="4" height="12" fill="#11263a"/><path d="M42 8 l12 4 -12 4z" fill="#ffc23d"/></svg></div>
+</div>
+
+<main class="wrap">
+  <!-- ===== Start ===== -->
+  <section id="start">
+    <header class="hero">
+      <div class="badge"><div><b>50</b><small>JAHRE</small></div></div>
+      <div class="club">Turnverein Berg SG</div>
+      <h1>Sportliches Auf&nbsp;und&nbsp;Ab am&nbsp;<em>Bielersee</em></h1>
+      <p class="date">Samstag 19. &amp; Sonntag 20. Juni 2027</p>
+      <div class="chips">
+        <span class="chip">🏟️ Tissot-Arena</span><span class="chip">🚠 Magglingen</span><span class="chip">🥾 Twannbachschlucht</span>
+        <span class="chip">⛴️ Schifffahrt</span><span class="chip">🛴 Trottiplausch</span><span class="chip">🍷 Weinapéro</span>
+      </div>
+    </header>
+
+    <div class="card">
+      <p style="font-size:16px;line-height:1.55">Liebe Turnerinnen und Turner 🎉<br>Wir feiern 50 Jahre TV Berg SG – und das gebührend! Zwei Tage voller Bewegung, Aussicht, feinem Essen und guter Gesellschaft. Melde dich jetzt verbindlich an – dauert keine 2 Minuten.</p>
+      <div class="deadline"><span style="font-size:26px">⏰</span><div>Anmeldeschluss<br><b>Sonntag, 10. Januar 2027</b></div></div>
+      <div style="margin-top:18px"><button class="btn sun" onclick="startWizard()">Jetzt anmelden →</button></div>
+    </div>
+
+    <div class="card">
+      <details class="prog">
+        <summary><span>🗺️ Das Programm ansehen</span><span class="arr">▾</span></summary>
+        <div class="day"><h3>Samstag, 19. Juni</h3><div class="tl">
+          <div><time>06.40</time><span class="ic">👋</span>Treffpunkt in Berg SG</div>
+          <div><time>06.45</time><span class="ic">🚌</span>Abfahrt mit dem Car ins Seeland</div>
+          <div><time>10.00</time><span class="ic">🏟️</span>Führung durch die Tissot-Arena – hinter die Kulissen und aufs grösste Stadion-Solarkraftwerk der Welt</div>
+          <div><time>11.57</time><span class="ic">🚠</span>Mit der Bahn hinauf nach Magglingen</div>
+          <div><time>12.15</time><span class="ic">🍽️</span>Lunch im Restaurant Bella Vista</div>
+          <div><time>13.45</time><span class="ic">🥾</span>Wanderung durch die Twannbachschlucht nach Twann (ca. 2½ Std.)</div>
+          <div><time>17.15</time><span class="ic">🏨</span>Check-in im Hotel Courtyard by Marriott, Biel</div>
+          <div><time>19.00</time><span class="ic">🥂</span>Jubiläums-Abendessen in der Brasserie Palace</div>
+        </div></div>
+        <div class="day"><h3>Sonntag, 20. Juni</h3><div class="tl">
+          <div><time>09.00</time><span class="ic">🥐</span>Frühstück im Hotel</div>
+          <div><time>10.30</time><span class="ic">⛴️</span>Schifffahrt nach Ligerz</div>
+          <div><time>11.15</time><span class="ic">🚞</span>Mit dem «Vinifuni» hinauf nach Prêles</div>
+          <div><time>11.30</time><span class="ic">🛴</span>Mit Trottis durch die Rebberge hinunter nach Ligerz</div>
+          <div><time>13.15</time><span class="ic">🍷</span>Rebbaumuseum &amp; Weinapéro mit kalter Platte</div>
+          <div><time>18.15</time><span class="ic">🏠</span>Ankunft in Berg SG</div>
+        </div></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== Wizard ===== -->
+  <section id="wizard" class="card">
+    <div class="progress"><div class="water"></div><div class="fill" id="pfill"></div><div class="ship" id="pship">⛴️</div><div class="flag">🏁</div></div>
+    <div class="stepcount" id="scount"></div>
+
+    <div class="step" data-s="name">
+      <h2>Wer bist du? 😊</h2>
+      <p class="sub">Damit wir wissen, wer mitkommt.</p>
+      <label class="f" for="vorname">Vorname</label><input type="text" id="vorname" autocomplete="given-name" placeholder="z. B. Anna">
+      <label class="f" for="name">Nachname</label><input type="text" id="name" autocomplete="family-name" placeholder="z. B. Muster">
+      <label class="f" for="email">E-Mail <span style="color:var(--muted);font-weight:500">(freiwillig, für Infos)</span></label><input type="email" id="email" autocomplete="email" placeholder="anna@beispiel.ch">
+    </div>
+
+    <div class="step" data-s="teilnahme">
+      <h2>Bist du am Jubiläumsausflug dabei?</h2>
+      <p class="sub">19. &amp; 20. Juni 2027 am Bielersee</p>
+      <div class="opts">
+        <div class="opt" data-k="teilnahme" data-v="Ja"><span class="e">🥳</span><b>Ja, ich bin dabei!</b><small>Ich freue mich</small></div>
+        <div class="opt no" data-k="teilnahme" data-v="Nein"><span class="e">😢</span><b>Nein, leider nicht</b><small>Diesmal ohne mich</small></div>
+      </div>
+      <div class="reveal" id="neinBox">
+        <label class="f" for="bemerkungNein">Möchtest du uns noch etwas mitteilen? <span style="color:var(--muted);font-weight:500">(freiwillig)</span></label>
+        <textarea id="bemerkungNein" placeholder="Grüsse an alle …"></textarea>
+      </div>
+    </div>
+
+    <div class="step" data-s="menu">
+      <h2>Was darf's zum Essen sein?</h2>
+      <p class="sub">Für Lunch und Jubiläums-Abendessen</p>
+      <div class="opts">
+        <div class="opt" data-k="menu" data-v="Fleisch"><span class="e">🥩</span><b>Fleisch</b><small>Klassisch</small></div>
+        <div class="opt" data-k="menu" data-v="Vegetarisch"><span class="e">🥗</span><b>Vegetarisch</b><small>Ohne Fleisch &amp; Fisch</small></div>
+      </div>
+    </div>
+
+    <div class="step" data-s="zimmer">
+      <h2>Wie möchtest du schlafen? 🛏️</h2>
+      <p class="sub">Hotel Courtyard by Marriott, Biel</p>
+      <div class="opts">
+        <div class="opt" data-k="zimmer" data-v="Doppelzimmer"><span class="e">👫</span><b>Doppelzimmer</b><small>Im Preis inbegriffen</small></div>
+        <div class="opt" data-k="zimmer" data-v="Einzelzimmer"><span class="e">🧘</span><b>Einzelzimmer</b><small>Mit Aufpreis</small></div>
+      </div>
+      <div class="reveal" id="ezBox">
+        <label class="check" id="ezCheck"><input type="checkbox" id="ezOk"><span>Mir ist bewusst, dass für das Einzelzimmer ein <b>Aufpreis von ca. CHF 35.–</b> anfällt (Betrag kann sich noch ändern).</span></label>
+      </div>
+      <div class="reveal" id="dzBox">
+        <label class="f" for="partner">Wunsch-Zimmerpartner/in <span style="color:var(--muted);font-weight:500">(freiwillig)</span></label>
+        <input type="text" id="partner" placeholder="Mit wem möchtest du das Zimmer teilen?">
+      </div>
+    </div>
+
+    <div class="step" data-s="abo">
+      <h2>Welches ÖV-Abo hast du? 🚆</h2>
+      <p class="sub">Hilft uns bei der Abrechnung von Bahn &amp; Schiff</p>
+      <div class="opts three">
+        <div class="opt" data-k="abo" data-v="GA"><span class="e">🎫</span><b>GA</b><small>Generalabo</small></div>
+        <div class="opt" data-k="abo" data-v="Halbtax"><span class="e">🎟️</span><b>Halbtax</b><small>Halbtax-Abo</small></div>
+        <div class="opt" data-k="abo" data-v="Kein Abo"><span class="e">🚫</span><b>Kein Abo</b><small>Weder noch</small></div>
+      </div>
+    </div>
+
+    <div class="step" data-s="check">
+      <h2>Fast geschafft! ✨</h2>
+      <p class="sub">Bitte kurz prüfen:</p>
+      <div class="sum" id="sumBox"></div>
+      <div class="price"><div class="big">CHF 150.–</div><small>Dein Beitrag pro Person – inklusive Programm, Übernachtung, Hauptmahlzeiten und Getränken.</small></div>
+      <label class="check" id="kostenCheck"><input type="checkbox" id="kostenOk"><span>Mir sind die <b>Kosten von CHF 150.–</b> bewusst und ich melde mich verbindlich an.</span></label>
+      <label class="f" for="bemerkung">Bemerkungen, Allergien, Wünsche <span style="color:var(--muted);font-weight:500">(freiwillig)</span></label>
+      <textarea id="bemerkung" placeholder="z. B. Laktoseintoleranz …"></textarea>
+    </div>
+
+    <div class="err" id="err"></div>
+    <div class="nav">
+      <button class="btn ghost" id="backBtn" onclick="go(-1)">← Zurück</button>
+      <button class="btn main" id="nextBtn" onclick="go(1)">Weiter →</button>
+    </div>
+  </section>
+
+  <!-- ===== Fertig ===== -->
+  <section id="done" class="card">
+    <div class="e" id="doneE">🎉</div>
+    <h2 id="doneH">Merci, du bist angemeldet!</h2>
+    <p id="doneP"></p>
+    <div style="margin-top:20px"><button class="btn ghost" onclick="resetAll()">＋ Weitere Person anmelden</button></div>
+  </section>
+
+  <footer>Turnverein Berg SG · 50 Jahre · Fragen? Melde dich beim Vorstand.</footer>
+</main>
+
+<script>
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwWGkuB1QljrIb0Z64TQ_W4TPu7vxKd9nfee9DNTD8aV-dFZlQlUClvJhgbi-p3ckketA/exec';
+const KEY='uQ4ObnOLDxhV';
+const D={vorname:'',name:'',email:'',teilnahme:'',menu:'',zimmer:'',ezOk:'',partner:'',abo:'',kostenOk:'',bemerkung:''};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let flow=[], idx=0;
+
+function buildFlow(){flow=D.teilnahme==='Nein'?['name','teilnahme']:['name','teilnahme','menu','zimmer','abo','check'];}
+function startWizard(){buildFlow();$('#start').style.display='none';$('#wizard').style.display='block';show(0,1);window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#vorname').focus(),350)}
+function show(i,dir){
+  idx=i;$$('.step').forEach(s=>s.classList.remove('active','back'));
+  const s=$(`.step[data-s="${flow[i]}"]`);s.classList.add('active');if(dir<0)s.classList.add('back');
+  const total=D.teilnahme==='Nein'?2:6, pct=total>1?(i/(total-1))*100:0;
+  $('#pfill').style.width=pct+'%';$('#pship').style.left=`calc(${pct}% * .92 + 20px)`;
+  $('#scount').textContent=`Schritt ${i+1} von ${total}`;
+  $('#backBtn').style.visibility=i?'visible':'hidden';
+  const last=i===flow.length-1;
+  $('#nextBtn').textContent=last?(D.teilnahme==='Nein'?'Abmeldung senden':'🎉 Verbindlich anmelden'):'Weiter →';
+  $('#nextBtn').className='btn '+(last?'sun':'main');
+  $('#err').textContent='';
+  if(flow[i]==='check')renderSum();
+}
+function val(id){return $('#'+id).value.trim()}
+function validate(){
+  const s=flow[idx];
+  if(s==='name'){D.vorname=val('vorname');D.name=val('name');D.email=val('email');
+    if(!D.vorname||!D.name)return'Bitte Vor- und Nachname ausfüllen.';
+    if(D.email&&!/^\S+@\S+\.\S+$/.test(D.email))return'Die E-Mail-Adresse sieht nicht ganz richtig aus.';}
+  if(s==='teilnahme'&&!D.teilnahme)return'Bitte wähle Ja oder Nein.';
+  if(s==='menu'&&!D.menu)return'Bitte wähle dein Menü.';
+  if(s==='zimmer'){if(!D.zimmer)return'Bitte wähle ein Zimmer.';
+    if(D.zimmer==='Einzelzimmer'&&!$('#ezOk').checked)return'Bitte bestätige den Aufpreis fürs Einzelzimmer.';
+    D.ezOk=D.zimmer==='Einzelzimmer'?'Ja':'';D.partner=D.zimmer==='Doppelzimmer'?val('partner'):'';}
+  if(s==='abo'&&!D.abo)return'Bitte wähle dein Abo.';
+  if(s==='check'&&!$('#kostenOk').checked)return'Bitte bestätige die Kosten von CHF 150.–.';
+  return'';
+}
+function go(d){
+  if(d<0){show(Math.max(0,idx-1),-1);return}
+  const e=validate();if(e){$('#err').textContent=e;shake();return}
+  if(idx===flow.length-1){submit();return}
+  show(idx+1,1);
+}
+function shake(){const w=$('#wizard');w.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:280})}
+$$('.opt').forEach(o=>o.addEventListener('click',()=>{
+  const k=o.dataset.k;$$(`.opt[data-k="${k}"]`).forEach(x=>x.classList.remove('sel'));o.classList.add('sel');D[k]=o.dataset.v;$('#err').textContent='';
+  if(k==='teilnahme'){buildFlow();$('#neinBox').classList.toggle('show',D.teilnahme==='Nein');show(idx,1);
+    if(D.teilnahme==='Ja')setTimeout(()=>go(1),380);}
+  if(k==='zimmer'){$('#ezBox').classList.toggle('show',D.zimmer==='Einzelzimmer');$('#dzBox').classList.toggle('show',D.zimmer==='Doppelzimmer');}
+  if(k==='menu'||k==='abo')setTimeout(()=>go(1),380);
+}));
+$$('.check input').forEach(c=>c.addEventListener('change',()=>c.closest('.check').classList.toggle('on',c.checked)));
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#wizard').style.display==='block'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();go(1)}});
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function renderSum(){
+  const rows=[['Name',D.vorname+' '+D.name],['Menü',D.menu==='Fleisch'?'🥩 Fleisch':'🥗 Vegetarisch'],['Zimmer',D.zimmer+(D.zimmer==='Einzelzimmer'?' (Aufpreis ca. CHF 35.–)':'')]];
+  if(D.partner)rows.push(['Zimmerpartner/in',D.partner]);rows.push(['ÖV-Abo',D.abo]);
+  $('#sumBox').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('');
+}
+async function submit(){
+  D.kostenOk=D.teilnahme==='Ja'?'Ja':'';
+  D.bemerkung=D.teilnahme==='Nein'?val('bemerkungNein'):val('bemerkung');
+  if(D.teilnahme==='Nein'){D.menu=D.zimmer=D.ezOk=D.partner=D.abo='';}
+  const b=$('#nextBtn');b.disabled=true;b.innerHTML='<span class="spinner"></span>Wird gesendet …';
+  const body=JSON.stringify(Object.assign({key:KEY,ts:new Date().toISOString(),ua:navigator.userAgent.slice(0,80)},D));
+  let ok=false;
+  try{const r=await fetch(ENDPOINT,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=utf-8'}});const j=await r.json();ok=!!j.ok;}
+  catch(e){try{await fetch(ENDPOINT,{method:'POST',body,mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'}});ok=true}catch(e2){ok=false}}
+  b.disabled=false;
+  if(!ok){$('#err').textContent='Senden hat nicht geklappt – bitte Internet prüfen und nochmals versuchen.';show(idx,1);return}
+  try{const l=JSON.parse(localStorage.getItem('tvb_jubi')||'[]');l.push({n:D.vorname+' '+D.name,t:D.teilnahme,ts:Date.now()});localStorage.setItem('tvb_jubi',JSON.stringify(l))}catch(e){}
+  finish();
+}
+function finish(){
+  $('#wizard').style.display='none';$('#done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+  if(D.teilnahme==='Ja'){$('#doneE').textContent='🎉';$('#doneH').textContent=`Merci ${D.vorname}, du bist dabei!`;
+    $('#doneP').innerHTML='Wir freuen uns riesig auf zwei unvergessliche Tage am Bielersee.<br>Weitere Infos folgen vom Vorstand. 🥂';confetti();}
+  else{$('#doneE').textContent='💙';$('#doneH').textContent=`Schade, ${D.vorname}!`;$('#doneP').innerHTML='Danke für deine Rückmeldung. Wir werden ein Glas auf dich erheben – vielleicht klappt\'s beim nächsten Mal!';}
+}
+function confetti(){const c=['#ffc23d','#ff8f3d','#14608f','#3f8f4f','#c9573a','#8fd0ef'];
+  for(let i=0;i<90;i++){const p=document.createElement('div');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%c.length];
+    p.style.animationDuration=(2.2+Math.random()*2.2)+'s';p.style.animationDelay=(Math.random()*.6)+'s';p.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),5200)}}
+function resetAll(){Object.keys(D).forEach(k=>D[k]='');$$('input').forEach(i=>{if(i.type==='checkbox')i.checked=false;else i.value=''});$$('textarea').forEach(t=>t.value='');
+  $$('.opt').forEach(o=>o.classList.remove('sel'));$$('.check').forEach(c=>c.classList.remove('on'));$$('.reveal').forEach(r=>r.classList.remove('show'));
+  $('#done').style.display='none';startWizard();}
+</script>
+</body>
+</html>
