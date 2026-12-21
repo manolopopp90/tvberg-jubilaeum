@@ -253,6 +253,15 @@ footer a{color:var(--lake2)}
       </div>
     </div>
 
+    <div class="step" data-s="wanderung">
+      <h2>Wanderst du mit? 🥾</h2>
+      <p class="sub">Samstagnachmittag, von Magglingen durch die Twannbachschlucht nach Twann. Reine Wanderzeit ca. 2½ Stunden.</p>
+      <div class="opts">
+        <div class="opt" data-k="wanderung" data-v="Ja"><span class="e">🥾</span><b>Ja, ich wandere mit</b><small>Durch die Schlucht nach Twann</small></div>
+        <div class="opt" data-k="wanderung" data-v="Nein"><span class="e">🚠</span><b>Nein, ohne Wanderung</b><small>Mit der Bahn zurück, freie Zeit in Biel</small></div>
+      </div>
+    </div>
+
     <div class="step" data-s="abo">
       <h2>Welches ÖV-Abo hast du? 🚆</h2>
       <p class="sub">Bitte angeben, welches Abo du besitzt</p>
@@ -294,16 +303,16 @@ footer a{color:var(--lake2)}
 <script>
 const ENDPOINT='https://script.google.com/macros/s/AKfycbwWGkuB1QljrIb0Z64TQ_W4TPu7vxKd9nfee9DNTD8aV-dFZlQlUClvJhgbi-p3ckketA/exec';
 const KEY='uQ4ObnOLDxhV';
-const D={vorname:'',name:'',email:'',teilnahme:'',menu:'',zimmer:'',ezOk:'',partner:'',abo:'',kostenOk:'',bemerkung:''};
+const D={vorname:'',name:'',email:'',teilnahme:'',menu:'',zimmer:'',ezOk:'',partner:'',wanderung:'',abo:'',kostenOk:'',bemerkung:''};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let flow=[], idx=0;
 
-function buildFlow(){flow=D.teilnahme==='Nein'?['name','teilnahme']:['name','teilnahme','menu','zimmer','abo','check'];}
+function buildFlow(){flow=D.teilnahme==='Nein'?['name','teilnahme']:['name','teilnahme','menu','zimmer','wanderung','abo','check'];}
 function startWizard(){buildFlow();$('#start').style.display='none';$('#wizard').style.display='block';show(0,1);window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#vorname').focus(),350)}
 function show(i,dir){
   idx=i;$$('.step').forEach(s=>s.classList.remove('active','back'));
   const s=$(`.step[data-s="${flow[i]}"]`);s.classList.add('active');if(dir<0)s.classList.add('back');
-  const total=D.teilnahme==='Nein'?2:6, pct=total>1?(i/(total-1))*100:0;
+  const total=D.teilnahme==='Nein'?2:7, pct=total>1?(i/(total-1))*100:0;
   $('#pfill').style.width=pct+'%';$('#pship').style.left=`calc(${pct}% * .92 + 20px)`;
   $('#scount').textContent=`Schritt ${i+1} von ${total}`;
   $('#backBtn').style.visibility=i?'visible':'hidden';
@@ -324,6 +333,7 @@ function validate(){
   if(s==='zimmer'){if(!D.zimmer)return'Bitte wähle ein Zimmer.';
     if(D.zimmer==='Einzelzimmer'&&!$('#ezOk').checked)return'Bitte bestätige den Aufpreis fürs Einzelzimmer.';
     D.ezOk=D.zimmer==='Einzelzimmer'?'Ja':'';D.partner=D.zimmer==='Doppelzimmer'?val('partner'):'';}
+  if(s==='wanderung'&&!D.wanderung)return'Bitte wähle, ob du mitwanderst.';
   if(s==='abo'&&!D.abo)return'Bitte wähle dein Abo.';
   if(s==='check'&&!$('#kostenOk').checked)return'Bitte bestätige die Kosten von CHF 150.–.';
   return'';
@@ -340,20 +350,21 @@ $$('.opt').forEach(o=>o.addEventListener('click',()=>{
   if(k==='teilnahme'){buildFlow();$('#neinBox').classList.toggle('show',D.teilnahme==='Nein');show(idx,1);
     if(D.teilnahme==='Ja')setTimeout(()=>go(1),380);}
   if(k==='zimmer'){$('#ezBox').classList.toggle('show',D.zimmer==='Einzelzimmer');$('#dzBox').classList.toggle('show',D.zimmer==='Doppelzimmer');}
-  if(k==='menu'||k==='abo')setTimeout(()=>go(1),380);
+  if(k==='menu'||k==='wanderung'||k==='abo')setTimeout(()=>go(1),380);
 }));
 $$('.check input').forEach(c=>c.addEventListener('change',()=>c.closest('.check').classList.toggle('on',c.checked)));
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#wizard').style.display==='block'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();go(1)}});
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function renderSum(){
   const rows=[['Name',D.vorname+' '+D.name],['Menü',D.menu==='Fleisch'?'🥩 Fleisch':'🥗 Vegetarisch'],['Zimmer',D.zimmer+(D.zimmer==='Einzelzimmer'?' (Aufpreis ca. CHF 35.–)':'')]];
-  if(D.partner)rows.push(['Zimmerpartner/in',D.partner]);rows.push(['ÖV-Abo',D.abo]);
+  if(D.partner)rows.push(['Zimmerpartner/in',D.partner]);rows.push(['Wanderung',D.wanderung==='Ja'?'🥾 Ja':'🚠 Nein']);rows.push(['ÖV-Abo',D.abo]);
   $('#sumBox').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('');
 }
 async function submit(){
   D.kostenOk=D.teilnahme==='Ja'?'Ja':'';
   D.bemerkung=D.teilnahme==='Nein'?val('bemerkungNein'):val('bemerkung');
-  if(D.teilnahme==='Nein'){D.menu=D.zimmer=D.ezOk=D.partner=D.abo='';}
+  if(D.teilnahme==='Nein'){D.menu=D.zimmer=D.ezOk=D.partner=D.wanderung=D.abo='';}
+  else D.bemerkung=('Wanderung: '+D.wanderung+(D.bemerkung?' | '+D.bemerkung:''));
   const b=$('#nextBtn');b.disabled=true;b.innerHTML='<span class="spinner"></span>Wird gesendet …';
   const body=JSON.stringify(Object.assign({key:KEY,ts:new Date().toISOString(),ua:navigator.userAgent.slice(0,80)},D));
   let ok=false;
