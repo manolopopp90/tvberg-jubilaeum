@@ -7,6 +7,8 @@
 <meta name="description" content="Sportliches Auf und Ab am Bielersee – 19. & 20. Juni 2027. Jetzt anmelden!">
 <meta property="og:title" content="🎉 50 Jahre TV Berg SG – Jubiläumsausflug an den Bielersee">
 <meta property="og:description" content="19. & 20. Juni 2027 · Jetzt anmelden bis 10. Januar 2027">
+<link rel="icon" href="logo.png">
+<meta property="og:image" content="https://manolopopp90.github.io/tvberg-jubilaeum/logo.png">
 <meta name="theme-color" content="#0c3b5e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,6 +39,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
 /* ---------- Layout ---------- */
 .wrap{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 60px}
 .hero{text-align:center;padding:14px 6px 8px}
+.logo{display:block;margin:0 auto 16px;width:200px;max-width:60vw;background:rgba(255,255,255,.9);border-radius:18px;padding:10px 18px;box-shadow:0 8px 24px rgba(12,59,94,.15);animation:in .6s both}
 .badge{display:inline-grid;place-items:center;width:118px;height:118px;border-radius:50%;background:conic-gradient(from 0deg,var(--sun),var(--sun2),var(--sun));box-shadow:0 10px 30px rgba(255,143,61,.45),inset 0 0 0 6px rgba(255,255,255,.55);animation:spin-in 1.1s cubic-bezier(.2,1.4,.4,1) both}
 .badge b{font-family:Fraunces,serif;font-size:50px;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.12)}
 .badge small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;color:#fff;margin-top:-4px}
@@ -157,6 +160,7 @@ footer a{color:var(--lake2)}
   <!-- ===== Start ===== -->
   <section id="start">
     <header class="hero">
+      <img class="logo" src="logo.png" alt="TV Berg SG">
       <div class="badge"><div><b>50</b><small>JAHRE</small></div></div>
       <div class="club">Turnverein Berg SG</div>
       <h1>Sportliches Auf&nbsp;und&nbsp;Ab am&nbsp;<em>Bielersee</em></h1>
@@ -237,15 +241,15 @@ footer a{color:var(--lake2)}
       <h2>Wie möchtest du schlafen? 🛏️</h2>
       <p class="sub">Hotel Courtyard by Marriott, Biel</p>
       <div class="opts">
-        <div class="opt" data-k="zimmer" data-v="Doppelzimmer"><span class="e">👫</span><b>Doppelzimmer</b><small>Im Preis inbegriffen</small></div>
-        <div class="opt" data-k="zimmer" data-v="Einzelzimmer"><span class="e">🧘</span><b>Einzelzimmer</b><small>Mit Aufpreis</small></div>
+        <div class="opt" data-k="zimmer" data-v="Doppelzimmer"><span class="e">👥</span><b>Doppelzimmer</b><small>Zu zweit · im Preis inbegriffen</small></div>
+        <div class="opt" data-k="zimmer" data-v="Einzelzimmer"><span class="e">🛏️</span><b>Einzelzimmer</b><small>Mit Aufpreis</small></div>
       </div>
       <div class="reveal" id="ezBox">
         <label class="check" id="ezCheck"><input type="checkbox" id="ezOk"><span>Mir ist bewusst, dass für das Einzelzimmer ein <b>Aufpreis von ca. CHF 35.–</b> anfällt (Betrag kann sich noch ändern).</span></label>
       </div>
       <div class="reveal" id="dzBox">
         <label class="f" for="partner">Wunsch-Zimmerpartner/in <span style="color:var(--muted);font-weight:500">(freiwillig)</span></label>
-        <input type="text" id="partner" placeholder="Mit wem möchtest du das Zimmer teilen?">
+        <input type="text" id="partner" placeholder="z. B. ein anderes Vereinsmitglied">
       </div>
     </div>
 
