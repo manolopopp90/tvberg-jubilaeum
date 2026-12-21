@@ -54,7 +54,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
 .btn{appearance:none;border:0;cursor:pointer;font:700 17px Inter,sans-serif;border-radius:16px;padding:16px 22px;width:100%;transition:transform .12s,box-shadow .2s,opacity .2s}
 .btn:active{transform:scale(.97)}
 .btn.main{color:#fff;background:linear-gradient(135deg,var(--lake2),var(--lake));box-shadow:0 10px 24px rgba(20,96,143,.4)}
-.btn.sun{color:#3a2200;background:linear-gradient(135deg,var(--sun),var(--sun2));box-shadow:0 10px 24px rgba(255,143,61,.4)}
+.btn.go{color:#3a2200;background:linear-gradient(135deg,var(--sun),var(--sun2));box-shadow:0 10px 24px rgba(255,143,61,.4)}
 .btn.ghost{background:transparent;color:var(--lake2);padding:12px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 
@@ -170,7 +170,7 @@ footer a{color:var(--lake2)}
     <div class="card">
       <p style="font-size:16px;line-height:1.55">Liebe Turnerinnen und Turner 🎉<br>Wir feiern 50 Jahre TV Berg SG – und das gebührend! Zwei Tage voller Bewegung, Aussicht, feinem Essen und guter Gesellschaft. Melde dich jetzt verbindlich an – dauert keine 2 Minuten.</p>
       <div class="deadline"><span style="font-size:26px">⏰</span><div>Anmeldeschluss<br><b>Sonntag, 10. Januar 2027</b></div></div>
-      <div style="margin-top:18px"><button class="btn sun" onclick="startWizard()">Jetzt anmelden →</button></div>
+      <div style="margin-top:18px"><button class="btn go" onclick="startWizard()">Jetzt anmelden →</button></div>
     </div>
 
     <div class="card">
@@ -305,7 +305,7 @@ function show(i,dir){
   $('#backBtn').style.visibility=i?'visible':'hidden';
   const last=i===flow.length-1;
   $('#nextBtn').textContent=last?(D.teilnahme==='Nein'?'Abmeldung senden':'🎉 Verbindlich anmelden'):'Weiter →';
-  $('#nextBtn').className='btn '+(last?'sun':'main');
+  $('#nextBtn').className='btn '+(last?'go':'main');
   $('#err').textContent='';
   if(flow[i]==='check')renderSum();
 }
